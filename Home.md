@@ -20,6 +20,8 @@ Tourniquet is open source and completely free to use in any way (including comme
 
 [Writing Tests](https://github.com/melari/tourniquet/wiki/Testing)
 
+[Writing Fixtures](https://github.com/melari/tourniquet/wiki/Fixtures)
+
 
 ### Contributors
 
