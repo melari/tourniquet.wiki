@@ -6,6 +6,9 @@
 - `protected static $protected_attributes = array('1')`
     Specifies attributes that cannot be set through mass assignment (ie by passing an array into the constructor). They can still be set by using the `set` function through.
 
+- `protected static $readonly_attributes = array('3')`
+    Specifies attributes that are read from the database but never saved. By default this is set to "updated_at" and "created_at" if not overridden.
+
 - `protected static $table = 'table'`
     Specifies the corresponding table name for this model.
 
