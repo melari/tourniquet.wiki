@@ -10,3 +10,5 @@ Welcome to the tourniquet wiki!
 ### Using Tourniquet
 
 [Models](https://github.com/melari/tourniquet/wiki/Models)
+
+[Controllers](https://github.com/melari/tourniquet/wiki/Controllers)
