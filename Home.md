@@ -1,4 +1,4 @@
-Welcome to the tourniquet wiki!
+Tourniquet is open source and completely free to use in any way (including commercially). We are actively accepting pull requests, so if you have some changes you wish to make, please feel free to do so.
 
 ### Setting up
 
@@ -19,3 +19,8 @@ Welcome to the tourniquet wiki!
 ### Testing with Tourniquet
 
 [Writing Tests](https://github.com/melari/tourniquet/wiki/Testing)
+
+
+### Contributors
+
+- Caleb Simpson
