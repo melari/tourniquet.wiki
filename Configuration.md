@@ -25,6 +25,7 @@ This file is where you set up all your routes for your application. Again, all c
 - `self::app_namespace("/dir/to/app")` Specifies the path to your application that should be appended before all urls.
 - `self::using_namespace("/namespace")` Specifies a temporary namespace for the following `match` calls. This can be reset to the default by passing in an empty string.
 - `self::match("/url/path/:param", "Controller#action")` Matches the given url to a controller action. If you prepend a portion of the path with a `:`, that portion acts as a wildcard, matching any non-empty string. The value entered by the visitor will then be passed into the `Request::$params` array in the form `"param" => "value"`.
+- `self::match_error("404", "path")` Matches the given error type to a path.
 
 For example:
 
