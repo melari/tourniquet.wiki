@@ -14,3 +14,8 @@ Welcome to the tourniquet wiki!
 [Controllers](https://github.com/melari/tourniquet/wiki/Controllers)
 
 [Models](https://github.com/melari/tourniquet/wiki/Views)
+
+
+### Testing with Tourniquet
+
+[Writing Tests](https://github.com/melari/tourniquet/wiki/Testing)
