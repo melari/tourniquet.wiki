@@ -1,0 +1,48 @@
+### Selecting a layout
+
+The layout to be used for this controller can be set using `protected $layout = '../views/example_layout.php';`
+
+
+### Responders
+
+There are several ways to respond to controller action calls:
+
+200: `$this->render("../views/my_view.php")` - Renders the specified HTML view
+
+200: `$this->respond_with_json(json_object)` - Renders the json object to a string.
+
+302: `$this->redirect("/path/to/redirect")`  - Redirects the user to the given path.
+
+etc: `$this->respond_with_error("404")`      - Redirects the user to the page corresponding to the given error.
+
+### Request Class
+
+The `Request` class offers several important pieces of information for use in your controllers:
+
+`Request::$method` - The method of call (ie "get", "post, etc)
+
+`Request::$type`   - The type of file requested (ie "html", "json", etc). This corresponds to the filetype in the request url.
+
+`Request::$params` - An array of all GET, POST, and in-line (ie set from the router) parameters. If there are overlapping keys specified in different inputs, they will take the precedence: "in-line > POST > GET".
+
+
+### Sessions and Cookies
+
+There are several helper methods available to your controllers to deal with sessions and cookies:
+
+`Session::get("key")`
+
+`Session::set("key", "value")`
+
+`Cookies::get("key")`
+
+`Cookies::set("key", "value", "optional-expiration-offset") Note the offset here is in number of seconds from the current time. The default if none is specified is 24 hours.
+
+
+### Message Flashes
+
+Flashes are a method of sending short transient messages to the next page that loads. These can be set by using `Flash::set("type", "message")` or `Flash::set_now("type", "message")` (overrides the type/flash for this current page.
+
+The flash type and message can then be accessed on the next loaded page by using `Flash::type()` and `Flash::message()`.
+
+Note: There is also a `Flash::clear()` function for resetting the flash values to empty strings. You do not normally need to call this, as they are automatically cleared on each page load.
