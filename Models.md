@@ -1,0 +1,94 @@
+## Class-level Variables
+
+- `protected static $attributes = array('1', '2')`
+    Specifies database attributes of this model.
+
+- `protected static $protected_attributes = array('1')`
+    Specifies attributes that cannot be set through mass assignment (ie by passing an array into the constructor). They can still be set by using the `set` function through.
+
+- `protected static $table = 'table'`
+    Specifies the corresponding table name for this model.
+
+
+## Relation Mapping
+
+    public function mappings()
+    {
+      $this->map("label", "type", "other-name", "optional-relation-table");
+    }
+
+Sets up the relational mappings for this model. The label is the name by which this map will be accessed using `get_map("label")`.
+
+Type can be one of 5 different relation types:
+"1!-1" - A one to one relation with the `other_id` column on this model.
+"1-1!" - A one to one relation with the `other_id` column on the _other_ model.
+"1-N"  - A one to N relation with this model having 1 corresponding model (ie this model has the `other_id` column)
+"N-1"  - A one to N relation with this model having N corresponding models (ie the other model as the `other_id`
+"N-N"  - An N to N relation. These types of relations _must_ have an extra table to join them. The name of this table should be specified in the "optional-relation-table" argument of the map function.
+
+The "other-name" argument of the function specifies the name of the model which the relation is to. This should be capitalized as it corresponds to the class name.
+
+Finally, "optional-relation-table" can be omitted completely except in the case of N-N relations. In this case, it should be the name of the join table.
+
+### Following a mapping:
+
+Maps can be followed by using the `model->get_map("label_name")` function.
+
+## Validations
+
+    public function validations()
+    {
+      $this->validate_presence_of("attribute_name", "optional-error");
+      $this->validate_uniqueness_of("attribute_name", "optional-error");
+      $this->validate_format_of("attribute_name", "format_regex", "optional-error");
+    }
+
+Validations run before any time the model is saved. If any validation fails, its message will be put into the `$validation_errors` array and the model will _not_ be saved. There are three types of validations currently available:
+
+`validate_presence_of`   - Ensures that the given attribute has a non-empty value.
+`validate_uniqueness_of` - Ensures that the given attribute only appears once in the database.
+`validate_format_of`     - Ensures that the given attribute matches the regex string.
+
+_Note: If no error message is specified for the validation, a default one will be used. However, custom error messages can be useful for displaying to the user._
+
+
+## Selectors
+
+There are several ways to create instances of models:
+
+`new MyModel(123)`       - Attempts to load MyModel from the database with an ID of 123.
+
+`model->load_by_id(123)` - Does the same as above.
+
+`new MyModel(array())`   - Creates a new MyModel using mass assignment.
+
+`MyModel::all()`         - Returns an array with all instances of MyModel from the database.
+
+`MyModel::find(params_array, conditions_array)`
+    - Searches the database for models that match attributes passed in by the params_array. The conditions array can be used to specify "order_by", "limit", and "offset".
+
+`MyModel::query(raw_sql_string)`
+    - Searches the database for models using the given raw sql string as the where clause. **Warning: You must take sql injection prevention into your own hands here. Make use of `Database::sanitize()`.**
+
+
+## More useful functions
+
+`as_json()`            - Converts this model to a json string (includes all the models database attributes).
+
+`name()`               - Converts this model's class name from CamelCase to lower_under_score.
+
+`id()`                 - A shorthand for getting the ID of the model.
+
+`get('name')`          - Gets the value of the given attribute.
+
+`set('name', 'value')` - Sets the value of the given attribute.
+
+`save()`               - Runs the validations and saves the model to the database if they are successful.
+
+`destroy()`            - Deletes the database record for this model. This will trigger the `on_destroy()` callback.
+
+`table_name()`         - Gets the name of the table used by this model.
+
+`update_from_params(array())` - Updates this model's attributes to the values passed in by the params (uses mass assignment, so be wary of `$protected_attributes`.
+
+`run_validations()`    - Run the validations immediately without calling `save()`.
