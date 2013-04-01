@@ -83,6 +83,8 @@ There are several ways to create instances of models:
 
 `as_json()`            - Converts this model to a json string (includes all the models database attributes).
 
+`Model::array_to_json($array)` - Converts an array of model objects to a json string.
+
 `name()`               - Converts this model's class name from CamelCase to lower_under_score.
 
 `id()`                 - A shorthand for getting the ID of the model.
