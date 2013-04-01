@@ -3,6 +3,11 @@
 The layout to be used for this controller can be set using `protected $layout = '../views/example_layout.php';`
 
 
+### Before/After Filters
+
+Before every action the `public function before_filter($action)` method is called, and after every action the `public function after_filter($action)` method is called. In both cases the `$action` argument contains a string with the name of the action that is/was called. This can be used to create conditional filters if needed.
+
+
 ### Responders
 
 There are several ways to respond to controller action calls:
