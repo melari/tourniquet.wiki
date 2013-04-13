@@ -21,22 +21,26 @@ There are also several view generation helper methods available for use in views
 
 `$this->form_for(model, "action", "optional-method")` Generates a form tag with the specified action and method attributes. The default method if none is specified is "POST". Inside of this form, if any of the other form generators are used, they will be filled with data from the specified model object.
 
+`$this->form_for_params("action", "optional-method")` Acts the same as `form_for` except it pulls its values from the url params instead.
+
 `$this->end_form()` Ends a form_for() call and generates a closing form tag.
 
-`$this->text_input("attribute")` Generates a text input for the given model attribute.
+`$this->text_input("attribute", options_array)` Generates a text input for the given model attribute.
 
-`$this->password_input("attribute")` Generates a password input for the given model attribute.
+`$this->password_input("attribute", options_array)` Generates a password input for the given model attribute.
 
-`$this->hidden_input("attribute")` Generates a hidden input for the given model attribute.
+`$this->hidden_input("attribute", options_array)` Generates a hidden input for the given model attribute.
 
-`$this->date_input("attribute")` Generates a date input for the given model attribute.
+`$this->date_input("attribute", options_array)` Generates a date input for the given model attribute.
 
-`$this->text_area("attribute")` Generates a text area for the given model attribute.
+`$this->text_area("attribute", options_array)` Generates a text area for the given model attribute.
 
-`$this->check_box("attribute")` Generates a check box for the given model attribute.
+`$this->check_box("attribute", options_array)` Generates a check box for the given model attribute.
 
-`$this->radio_button("attribute", "value")` Generates a radio button with the specified value for the given model attribute.
+`$this->radio_button("attribute", "value", options_array)` Generates a radio button with the specified value for the given model attribute.
 
+All the above functions can also take an optional `options_array`. This array can be used to specify a series of key/value pairs that will be included with the generated HTML elements.
+If the specified attribute has no value and the `default` option is set, it will be set as the value of the element.
 
 ### Tourniquet.js
 
