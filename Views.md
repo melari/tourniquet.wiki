@@ -3,6 +3,11 @@
 Layouts have all the same functionality of views that will be described below, however you can also call `$this->show_view()` to yield rendering to the actual view.
 
 
+### Partials
+
+Any view can also be included into another. Views have access to the controller level `$this->render("");` method, and can include partial views using it.
+
+
 ### Accessing Controller variables
 
 Because the view is actually rendered from the scope of the controller, you have access to any instance and class level variables of the controller. This means you could set `$this->user` in the controller action, then embed `<?php echo($this->user->get("name")); ?>` into your view HTML to output the name attribute of the user.
