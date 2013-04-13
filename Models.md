@@ -75,6 +75,8 @@ There are several ways to create instances of models:
 `MyModel::find(params_array, conditions_array)`
     - Searches the database for models that match attributes passed in by the params_array. The conditions array can be used to specify "order_by", "limit", and "offset". In addition, if the conditions array contains an element named "count", the function will just return an integer with the number of records that would be found from the query.
 
+In order to do a LIKE query, simply prepend the attribute with `LIKE`. For example: `"LIKEcontent" => "search"` will generate `content LIKE 'search'`. The following shortcut is also available: `"%LIKE%content" => "search"` will generate `content LIKE '%search%'`.
+
 `MyModel::query(raw_sql_string)`
     - Searches the database for models using the given raw sql string as the where clause. **Warning: You must take sql injection prevention into your own hands here. Make use of `Database::sanitize()`.**
 
