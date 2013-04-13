@@ -42,6 +42,8 @@ There are also several view generation helper methods available for use in views
 
 There are a few client-side JS helpers available in tourniquet.js. This is still very much a WIP and is still limited in what it can do.
 
+`redirect(url, params)` Redirects the user to the specified url with the given params (optional).
+
 `remote_call(url, callback, params)` Sends a GET ajax request to the specified url with the given params (optional). After the request is completed, the function specified by callback will be triggered with the completed response text passed in a single parameter.
 
 `generate_query_string(params)` Mainly just as a helper for `remote_call`, this function will generate a url query string (ie "?key1=val1&key2=val2") properly escaped and ready to be used in a url.
