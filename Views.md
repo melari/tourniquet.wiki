@@ -19,6 +19,8 @@ There are also several view generation helper methods available for use in views
 
 `$this->content_for_header()` Outputs some basic html that is suggested to include in the header of most views. Specifically, this will include the tourniquet.js library and flush and `Debug::log` etc. that have been called during the controller execution.
 
+`$this->image(src, hover_src, options)` Generates an img tag with the given `src`. If `hover_src` is not null the tag will include events to change the image to that url during mouse hover. `options` can be passed in to include any other additional parameters in the tag.
+
 `$this->form_for(model, "action", "optional-method")` Generates a form tag with the specified action and method attributes. The default method if none is specified is "POST". Inside of this form, if any of the other form generators are used, they will be filled with data from the specified model object.
 
 `$this->form_for_params("action", "optional-method")` Acts the same as `form_for` except it pulls its values from the url params instead.
