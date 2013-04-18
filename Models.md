@@ -85,7 +85,7 @@ In order to do a LIKE query, simply prepend the attribute with `LIKE`. For examp
 
 `as_json()`            - Converts this model to a json string (includes all the models database attributes).
 
-`Model::array_to_json($array)` - Converts an array of model objects to a json string.
+`Model::array_to_json($array, option whitelist)` - Converts an array of model objects to a json string. Optionally you can include and array of attributes you would like included in the json. The default is all attributes.
 
 `name()`               - Converts this model's class name from CamelCase to lower_under_score.
 
