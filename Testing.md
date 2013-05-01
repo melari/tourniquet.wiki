@@ -5,7 +5,7 @@ Visiting the `test/test_runner.php` page will by default run all test cases in b
 
 Each test case can contain both a `public function setup()` method and a `public function teardown()` method. Generally the setup method is used to instantiate and/or save fixtures. There are a few methods for doing so:
 
-`$this->fixture("ModelName", "FixtureName")` This method will load the specified fixture for the specified model from the yaml file.
+`$this->fixture("ModelName", "FixtureName")` This method will load the specified fixture for the specified model from the json file.
 
 `$this->load_fixtures_to_database("ModelName")` This method will load all fixtures for the specified model and save them to the database. **Note: Be careful that you have set up a different database in `config/database.php` when running with `Config::$env == "test"`!**
 
