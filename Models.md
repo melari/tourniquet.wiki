@@ -42,6 +42,14 @@ Finally, "optional-relation-table" can be omitted completely except in the case 
 
 Maps can be followed by using the `model->get_map("label_name")` function.
 
+### Adding/Removing from N-N mappings:
+
+To add to an N-N mapping without having to use `Database::query`, you should make use of the following two functions:
+
+`model->add_map("label_name", $map_model)` - This will add a row to the N-N relation table with this model's id and $map_model's id.
+
+`model->remove_map("label_name", $map_model)` - This will search the N-N relation table for a row with this model's id and $map_model's id and remove it if it exists.
+
 ## Validations
 
     public function validations()
