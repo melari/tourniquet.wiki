@@ -15,6 +15,8 @@ Tourniquet is open source and completely free to use in any way (including comme
 
 [Views](https://github.com/melari/tourniquet/wiki/Views)
 
+[Helpers](https://github.com/melari/tourniquet/wiki/Helpers)
+
 
 ### Testing with Tourniquet
 
