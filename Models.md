@@ -89,6 +89,20 @@ In order to do a LIKE query, simply prepend the attribute with `LIKE`. For examp
     - Searches the database for models using the given raw sql string as the where clause. **Warning: You must take sql injection prevention into your own hands here. Make use of `Database::sanitize()`.**
 
 
+## Scopes
+
+Sometimes, you want to use a certain selector over and over. In this case, it may be a good idea to define a model scope. Scopes can be added in a similar way to mappings:
+
+    protected static $scopes = null;
+    public function scopes()
+    {
+      $this->scope("valid", array("valid" => true));
+    }
+
+This scope can then be run by using:
+
+`MyModel::get_scope("valid", $options)`
+
 ## More useful functions
 
 `as_json()`            - Converts this model to a json string (includes all the models database attributes).
