@@ -40,7 +40,7 @@ Finally, "optional-relation-table" can be omitted completely except in the case 
 
 ### Following a mapping:
 
-Maps can be followed by using the `model->get_map("label_name")` function.
+Maps can be followed by using the `model->get_map("label_name", $conditions = array())` function.
 
 ### Adding/Removing from N-N mappings:
 
@@ -56,13 +56,14 @@ To add to an N-N mapping without having to use `Database::query`, you should mak
     {
       $this->validate_presence_of("attribute_name", "optional-error");
       $this->validate_uniqueness_of("attribute_name", "optional-error");
+      $this->validate_uniqueness_of(array("attribute1", "attribute2"), "optional-error");
       $this->validate_format_of("attribute_name", "format_regex", "optional-error");
     }
 
 Validations run before any time the model is saved. If any validation fails, its message will be put into the `$validation_errors` array and the model will _not_ be saved. There are three types of validations currently available:
 
 `validate_presence_of`   - Ensures that the given attribute has a non-empty value.
-`validate_uniqueness_of` - Ensures that the given attribute only appears once in the database.
+`validate_uniqueness_of` - Ensures that the given attribute only appears once in the database. You can also pass in an array of attributes to ensure that the given combination of attributes only appears in the database once.
 `validate_format_of`     - Ensures that the given attribute matches the regex string.
 
 _Note: If no error message is specified for the validation, a default one will be used. However, custom error messages can be useful for displaying to the user._
