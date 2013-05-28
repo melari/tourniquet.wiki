@@ -110,6 +110,10 @@ This scope can then be run by using:
 
 `Model::array_to_json($array, option whitelist)` - Converts an array of model objects to a json string. Optionally you can include and array of attributes you would like included in the json. The default is all attributes.
 
+`matches(array())`     - Checks if the model's attributes match the attributes in the given array.
+
+`Model::filter($model_array, $filter)`   - Runs `matches` on each of the models in the model_array with the given filter. Returns a new list of models which all match the given filter.
+
 `name()`               - Converts this model's class name from CamelCase to lower_under_score.
 
 `id()`                 - A shorthand for getting the ID of the model.
