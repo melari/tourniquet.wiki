@@ -86,6 +86,9 @@ There are several ways to create instances of models:
 
 In order to do a LIKE query, simply prepend the attribute with `LIKE`. For example: `"LIKEcontent" => "search"` will generate `content LIKE 'search'`. The following shortcut is also available: `"%LIKE%content" => "search"` will generate `content LIKE '%search%'`.
 
+`MyModel::find_one(params_array, conditions_array)`
+    - Similar to MyModel::find, but will only return the first model found. If none is found, then `null` will be returned.
+
 `MyModel::query(raw_sql_string)`
     - Searches the database for models using the given raw sql string as the where clause. **Warning: You must take sql injection prevention into your own hands here. Make use of `Database::sanitize()`.**
 
@@ -125,6 +128,8 @@ This scope can then be run by using:
 `save()`               - Runs the validations and saves the model to the database if they are successful.
 
 `destroy()`            - Deletes the database record for this model. This will trigger the `on_destroy()` callback.
+
+`Model::destroy_all(params = array(), use_callbacks = false) - Destroys all models that match the given params array. If `use_callbacks` is set, then the `on_destroy()` callback will be called for each model. It is faster to keep this as false however.
 
 `table_name()`         - Gets the name of the table used by this model.
 
