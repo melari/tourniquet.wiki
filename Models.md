@@ -50,6 +50,8 @@ To add to an N-N mapping without having to use `Database::query`, you should mak
 
 `model->remove_map("label_name", $map_model)` - This will search the N-N relation table for a row with this model's id and $map_model's id and remove it if it exists.
 
+`model->remove_all_map("label_name")` - This will remove all rows the N-N relation table with this model's id. This can be handy for in `on_destroy()` callbacks.
+
 ## Validations
 
     public function validations()
