@@ -42,6 +42,8 @@ Finally, "optional-relation-table" can be omitted completely except in the case 
 
 Maps can be followed by using the `model->get_map("label_name", $conditions = array())` function.
 
+`model->map_contains("label", $other_model)` To just check if a model is included in a relation this function can be used. Currently it only supports N-N relations.
+
 ### Adding/Removing from N-N mappings:
 
 To add to an N-N mapping without having to use `Database::query`, you should make use of the following two functions:
