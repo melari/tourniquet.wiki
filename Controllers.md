@@ -8,6 +8,19 @@ The layout to be used for this controller can be set using `protected $layout = 
 Before every action the `public function before_filter($action)` method is called, and after every action the `public function after_filter($action)` method is called. In both cases the `$action` argument contains a string with the name of the action that is/was called. This can be used to create conditional filters if needed.
 
 
+### Respond_to Filters
+
+It is possible to limit the file types that actions will respond to. If this is not included in the controller class, then all actions will respond to all filetypes by default.
+
+```
+protected static $respond_to = array(
+  "html" => array("index", "show", "edit"),
+  "json" => array("save", "create", "destroy")
+);
+```
+
+Note that if you decide to use the `$respond_to` variable, then *all* your actions must be included to ever get called.
+
 ### Responders
 
 There are several ways to respond to controller action calls:
