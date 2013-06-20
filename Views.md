@@ -50,6 +50,8 @@ There are a few client-side JS helpers available in tourniquet.js. Tourniquet ta
 
 `redirect(url, params)` Redirects the user to the specified url with the given params (optional).
 
+`post_redirect(url, params)` Redirects the user to the specified url with the given params as a POST request. This is identical to submitting a form.
+
 `remote_call(url, params, callback)` Sends a GET ajax request to the specified url with the given params. After the request is completed, the function specified by callback will be triggered with the completed response text passed in a single parameter.
 
 `remote_post_call(url, params, callback)` Works exactly the same as `remote_call()`, except it sends a POST request.
