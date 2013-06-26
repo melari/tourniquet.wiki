@@ -7,6 +7,17 @@ The layout to be used for this controller can be set using `protected $layout = 
 
 Before every action the `public function before_filter($action)` method is called, and after every action the `public function after_filter($action)` method is called. In both cases the `$action` argument contains a string with the name of the action that is/was called. This can be used to create conditional filters if needed.
 
+Note that if you do implement the `before_filter` method, you should _always_ include `parent::before_filter($action);` as the first line of your implementation. This will ensure that your database connection is properly opened.
+
+A few helper functions exist to make writing your filters easier:
+```
+if ($this->run_for($action, array("show", "edit")))
+  $this->load_from_id();
+
+if ($this->run_for_all_except($action, array("index"))
+  $this->validate_login_session();
+```
+
 
 ### Respond_to Filters
 
