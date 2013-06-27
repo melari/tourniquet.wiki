@@ -88,7 +88,13 @@ There are several ways to create instances of models:
 `MyModel::find(params_array, conditions_array)`
     - Searches the database for models that match attributes passed in by the params_array. The conditions array can be used to specify "order_by", "limit", and "offset". In addition, if the conditions array contains an element named "count", the function will just return an integer with the number of records that would be found from the query.
 
-In order to do a LIKE query, simply prepend the attribute with `LIKE`. For example: `"LIKEcontent" => "search"` will generate `content LIKE 'search'`. The following shortcut is also available: `"%LIKE%content" => "search"` will generate `content LIKE '%search%'`.
+There are also several special params available for use to do special query types (such as LIKE and IN).
+
+`"content (LIKE)" => "search"` will generate `content LIKE 'search'`. 
+
+`"content (%LIKE%)" => "search"` will generate `content LIKE '%search%'`.
+
+`"id (IN)" => "SELECT post_id FROM tags WHERE name='bob'"` will generate `id IN (SELECT post_id FROM tags WHERE name='bob')`. *Note: The subquery passed in is not sanitized automatically.*
 
 `MyModel::find_one(params_array, conditions_array)`
     - Similar to MyModel::find, but will only return the first model found. If none is found, then `null` will be returned.
