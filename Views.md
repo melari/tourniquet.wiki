@@ -41,6 +41,8 @@ There are also several view generation helper methods available for use in views
 
 `$this->radio_button("attribute", "value", options_array)` Generates a radio button with the specified value for the given model attribute.
 
+`$this->select_box("attribute", options_array, options_array)` Generates a select box with the given options. The options array should be in the format: `array("value 1" => "option 1", "value 2" => "option 2")`.
+
 All the above functions can also take an optional `options_array`. This array can be used to specify a series of key/value pairs that will be included with the generated HTML elements.
 If the specified attribute has no value and the `default` option is set, it will be set as the value of the element.
 
