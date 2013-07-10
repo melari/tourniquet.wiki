@@ -129,7 +129,7 @@ This scope can then be run by using:
 
 `name()`               - Converts this model's class name from CamelCase to lower_under_score.
 
-`id()`                 - A shorthand for getting the ID of the model.
+`id(optional_default)`                 - A shorthand for getting the ID of the model. If the model does not have an ID yet (ie it is not saved), `null` will be returned or (if specified) the given default value.
 
 `get('name')`          - Gets the value of the given attribute.
 
