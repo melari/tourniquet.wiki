@@ -5,7 +5,7 @@ Layouts have all the same functionality of views that will be described below, h
 
 ### Partials
 
-Any view can also be included into another simply by using the built in `include` method. Ie `include "../views/example.html.php"`.
+Any view can also be included into another simply by using the built in `include` method. Ie `include Router::path_for("views/example.html.php)`.
 
 
 ### Accessing Controller variables
