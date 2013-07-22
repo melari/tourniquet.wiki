@@ -96,6 +96,8 @@ There are also several special params available for use to do special query type
 
 `"id (IN)" => "SELECT post_id FROM tags WHERE name='bob'"` will generate `id IN (SELECT post_id FROM tags WHERE name='bob')`. *Note: The subquery passed in is not sanitized automatically.*
 
+`"id (NOT IN)" => SELECT post_id FROM tags WHERE name='bob'"` will generate `id NOT IN (SELECT post_id FROM tags WHERE name='bob')`. *Note: The subquery passed in is not sanitized automatically.*
+
 `MyModel::find_one(params_array, conditions_array)`
     - Similar to MyModel::find, but will only return the first model found. If none is found, then `null` will be returned.
 
