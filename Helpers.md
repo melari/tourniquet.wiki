@@ -26,3 +26,5 @@ By default there are two helper classes included with tourniquet in the /helpers
 
     $tags = $post->get_map("tags");
     $tag_list = StringHelper::lambda_join(", ", $tags, function($tag) { return $tag->get("name"); });
+
+`StringHelper::lambda_join_with_context($delim, $collection, $context, $lambda)` - Acts the same as `lambda_join` above, except allows you to pass in an extra `$context` variable to the lambda method. The new lambda signature should be: `function($element, $context) { ... }`.
