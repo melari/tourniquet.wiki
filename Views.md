@@ -66,4 +66,6 @@ There are a few client-side JS helpers available in tourniquet.js. Tourniquet ta
 
 `value_of(id)` Another short cut function for `$("#id").value()`.
 
+`set_value(id, value)` Sets the value of the given element to value.
+
 `set_html(id, value)` Another short cut function for `$("#id").html(value)`.
