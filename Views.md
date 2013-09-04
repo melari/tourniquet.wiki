@@ -58,9 +58,13 @@ There are a few client-side JS helpers available in tourniquet.js. Tourniquet ta
 
 `remote_post_call(url, params, callback)` Works exactly the same as `remote_call()`, except it sends a POST request.
 
+`remote_file_upload(url, file, params, callback, progress_handler)` Similar to `remote_post_call`, except this will upload a file to the server as well. In addition, a progress_handler can be specified.
+
 `generate_query_string(params, ignore_question)` Mainly just as a helper for `remote_call`, this function will generate a url query string (ie "?key1=val1&key2=val2") properly escaped and ready to be used in a url. If `ignore_question` is included, the `?` will be left off of the generated string.
 
 `debounce(id, callback)` Debounces some sort of input. For example if you bind an input HTML element onkeydown action to `debounce("my_id", callback)`, the callback function will only be called when the user takes a break from typing (for 500ms to be precise). This is useful to avoid spamming an AJAX call for instance.
+
+`select(string)` Finds the HTML element(s) matching the given string. This is an alias for jquery's `$()`
 
 `id(id)` Finds the HTML element with the given `id`. This is an alias for jquery's `$("#id")`
 
