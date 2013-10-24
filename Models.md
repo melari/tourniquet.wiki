@@ -141,7 +141,7 @@ This scope can then be run by using:
 
 `destroy()`            - Deletes the database record for this model. This will trigger the `on_destroy()` callback.
 
-`Model::destroy_all(params = array(), use_callbacks = false) - Destroys all models that match the given params array. If `use_callbacks` is set, then the `on_destroy()` callback will be called for each model. It is faster to keep this as false however.
+`Model::destroy_all(params = array(), use_callbacks = false)` - Destroys all models that match the given params array. If `use_callbacks` is set, then the `on_destroy()` callback will be called for each model. It is faster to keep this as false however.
 
 `table_name()`         - Gets the name of the table used by this model.
 
