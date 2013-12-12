@@ -94,15 +94,22 @@ There are also several special params available for use to do special query type
 
 `"content (%LIKE%)" => "search"` will generate `content LIKE '%search%'`.
 
+`"content (LIKE%)" => "search"` will generate `content LIKE 'search%'`.
+
 `"id (IN)" => "SELECT post_id FROM tags WHERE name='bob'"` will generate `id IN (SELECT post_id FROM tags WHERE name='bob')`. *Note: The subquery passed in is not sanitized automatically.*
 
 `"id (NOT IN)" => SELECT post_id FROM tags WHERE name='bob'"` will generate `id NOT IN (SELECT post_id FROM tags WHERE name='bob')`. *Note: The subquery passed in is not sanitized automatically.*
+
+`"content (LOWER)" => "search"` will generate `LOWER(content) LIKE 'search'`.
 
 `MyModel::find_one(params_array, conditions_array)`
     - Similar to MyModel::find, but will only return the first model found. If none is found, then `null` will be returned.
 
 `MyModel::query(raw_sql_string)`
     - Searches the database for models using the given raw sql string as the where clause. **Warning: You must take sql injection prevention into your own hands here. Make use of `Database::sanitize()`.**
+
+`MyModel::update_all(updates_array, params_array)`
+    - Updates all rows of MyModel that match the params_array conditions, applying the changes specified in updates_array. For example `User::update_all(array("authorized" => true), array("admin" => true))` would update all users that are admins to be 'authorized' using a single SQL query.
 
 
 ## Scopes
