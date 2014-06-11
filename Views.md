@@ -54,15 +54,15 @@ There are a few client-side JS helpers available in tourniquet.js. Tourniquet ta
 
 `post_redirect(url, params)` Redirects the user to the specified url with the given params as a POST request. This is identical to submitting a form.
 
-`remote_call(url, params, callback)` Sends a GET ajax request to the specified url with the given params. After the request is completed, the function specified by callback will be triggered with the completed response text passed in a single parameter.
+`remote_call(url, params, callback, error_callback)` Sends a GET ajax request to the specified url with the given params. After the request is completed, the function specified by callback will be triggered with the completed response text passed in a single parameter. If a HTTP error is encountered while making the call, error_callback will be triggered instead with the error code and message.
 
-`remote_post_call(url, params, callback)` Works exactly the same as `remote_call()`, except it sends a POST request.
+`remote_post_call(url, params, callback, error_callback)` Works exactly the same as `remote_call()`, except it sends a POST request.
 
-`remote_file_upload(url, file, params, callback, progress_handler)` Similar to `remote_post_call`, except this will upload a file to the server as well. In addition, a progress_handler can be specified.
+`remote_file_upload(url, file, params, callback, progress_handler, error_callback)` Similar to `remote_post_call`, except this will upload a file to the server as well. In addition, a progress_handler can be specified.
 
 `generate_query_string(params, ignore_question)` Mainly just as a helper for `remote_call`, this function will generate a url query string (ie "?key1=val1&key2=val2") properly escaped and ready to be used in a url. If `ignore_question` is included, the `?` will be left off of the generated string.
 
-`debounce(id, callback)` Debounces some sort of input. For example if you bind an input HTML element onkeydown action to `debounce("my_id", callback)`, the callback function will only be called when the user takes a break from typing (for 500ms to be precise). This is useful to avoid spamming an AJAX call for instance.
+`debounce(id, callback, length = 500)` Debounces some sort of input. For example if you bind an input HTML element onkeydown action to `debounce("my_id", callback)`, the callback function will only be called when the user takes a break from typing (for 500ms by default). This is useful to avoid spamming an AJAX call for instance.
 
 `select(string)` Finds the HTML element(s) matching the given string. This is an alias for jquery's `$()`
 
@@ -73,3 +73,7 @@ There are a few client-side JS helpers available in tourniquet.js. Tourniquet ta
 `set_value(id, value)` Sets the value of the given element to value.
 
 `set_html(id, value)` Another short cut function for `$("#id").html(value)`.
+
+`append_html(id, value)` Appends the given HTML value to the end of the content already in the id.
+
+`toggle(id)` Toggles the display property on the given element between `none` and `block`.
