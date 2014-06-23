@@ -90,6 +90,10 @@ There are several ways to create instances of models:
 
 There are also several special params available for use to do special query types (such as LIKE and IN).
 
+`"date (<)" => "1234" will generate `date < '1234'`.
+
+`"date (>)" => "1234" will generate `date > '1234'`.
+
 `"content (LIKE)" => "search"` will generate `content LIKE 'search'`. 
 
 `"content (%LIKE%)" => "search"` will generate `content LIKE '%search%'`.
