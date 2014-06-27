@@ -5,6 +5,8 @@ This file sets up your global application environment variables. The defaults ar
 
 These variables can be set up in the `Config::setup()` function in whichever way you please and will be loaded before anything else.
 
+**If you are running your app from a subdirectory, you must set Config::$app_run_directory to the location of your `index.php`. For example if you are running at `mydomain.com/staging/htdocs`, you should set `Config::$app_run_directory = "/staging/htdocs"`**
+
 _Tip: you are able to check for incoming parameters at this point by using `Request::$params`_
 
 _Tip: you can easily check if the URL of the server contains a string by using `StringHelper::contains($_SERVER['SERVER_NAME'], "my_string")`_
