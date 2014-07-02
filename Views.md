@@ -10,7 +10,7 @@ Any view can also be included into another simply by using the built in `include
 
 ### Accessing Controller variables
 
-Because the view is actually rendered from the scope of the controller, you have access to any instance and class level variables of the controller. This means you could set `$this->user` in the controller action, then embed `<?php echo($this->user->get("name")); ?>` into your view HTML to output the name attribute of the user.
+Because the view is actually rendered from the scope of the controller, you have access to any instance and class level variables of the controller. This means you could set `$this->user` in the controller action, then embed `<?= $this->user->get("name") ?>` into your view HTML to output the name attribute of the user.
 
 
 ### View Generation Helper Methods
