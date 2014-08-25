@@ -12,11 +12,17 @@ Each test case can contain both a `public function setup()` method and a `public
 
 ### Assertions
 
-There are two basic assertions available for use in test cases:
+There are serveral basic assertions available for use in test cases:
 
 `$this->assert(value)` Asserts that the given value is True.
 
 `$this->assert_equal(expectation, reality)` Asserts that your expectation and reality are the same.
+
+`$this->assert_null(value)` Asserts that the given value is null.
+
+### Mocks and Expectations
+
+Tourniquet includes Phake to handle mocks and expectations. You can read the documentation for it here: http://phake.readthedocs.org/en/latest/
 
 
 ### Making Controller Calls
