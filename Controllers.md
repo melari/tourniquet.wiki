@@ -1,6 +1,6 @@
 ### Selecting a layout
 
-The layout to be used for this controller can be set using `protected $layout = '../views/example_layout.php';`
+The layout to be used for this controller can be set using `protected $layout = 'example_layout';` This will search for a layout in the directory `/views/layouts/example_layout.html.php`
 
 
 ### Before/After Filters
