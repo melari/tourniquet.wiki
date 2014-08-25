@@ -1,4 +1,6 @@
-Visiting the `test/test_runner.php` page will by default run all test cases in both the `test/unit/` and `test/functional/` folders. Additional test types can be added by editing the `$test_types` array in the runner. During all tests the `Config::$env` variable will be set to "test". All functions in each test case will be run automatically (aside from the setup/teardown functions).
+To run tests, you must first set two routes to match the `run_all` and `run_test_case` endpoints defined in the `TestController`. Once those are set, you can visit the route you chose for the `run_all` action. By default this will run all tests in the `unit` and `functional` directories. Additional test types can be added by editing the `$types` array here: https://github.com/melari/tourniquet/blob/master/controllers/test_controller.php#L16. During all tests the `Config::$env` variable will be set to "test". All functions in each test case will be run automatically (aside from the setup/teardown functions).
+
+It is highly recommended to modify the `TestController` to implement some sort of user validation so that your CI is publicly accessible. 
 
 
 ### Fixtures
