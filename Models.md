@@ -69,6 +69,7 @@ Validations run before any time the model is saved. If any validation fails, its
 `validate_presence_of`   - Ensures that the given attribute has a non-empty value.
 `validate_uniqueness_of` - Ensures that the given attribute only appears once in the database. You can also pass in an array of attributes to ensure that the given combination of attributes only appears in the database once.
 `validate_format_of`     - Ensures that the given attribute matches the regex string.
+`validate_value_of(attribute, valid values)`      - Ensures that the value of the given attribute is included in the supplied array of allowed values.
 
 _Note: If no error message is specified for the validation, a default one will be used. However, custom error messages can be useful for displaying to the user._
 
