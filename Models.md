@@ -72,6 +72,9 @@ Validations run before any time the model is saved. If any validation fails, its
 
 _Note: If no error message is specified for the validation, a default one will be used. However, custom error messages can be useful for displaying to the user._
 
+### Custom Validators
+
+Custom validators can be written by calling `$model->add_validation_error('custom error message', 'default error message')`
 
 ## Selectors
 
