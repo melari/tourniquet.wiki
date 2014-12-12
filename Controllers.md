@@ -38,7 +38,7 @@ There are several ways to respond to controller action calls:
 
 200: `$this->render("../views/my_view.php")` - Renders the specified HTML view
 
-200: `$this->respond_with_json(json_object)` - Renders the json object to a string.
+200: `$this->respond_with_json(json_object, pretty_print = false)` - Renders the json object to a string. Setting pretty_print to true will include human readable formatting.
 
 302: `$this->redirect("/path/to/redirect")`  - Redirects the user to the given path.
 
