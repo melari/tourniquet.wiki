@@ -22,9 +22,13 @@ By default there are two helper classes included with tourniquet in the /helpers
 
 `StringHelper::underscore_to_camel($str)` - Converts the given underscore string to a CamelCase string.
 
+`StringHelper::underscore_to_human($str)` - Converts the given underscore string to a human readable string (eg `"hello_world"` becomes `"Hello World"`)
+
 `StringHelper::lambda_join($delim, $collection, $lambda)` - This will call the given lambda function once for each element in the given $collection. The return results from each of these calls will then be joined together as a string delimited by $delim. For example, this can be useful for creating a string from a list of models:
 
     $tags = $post->get_map("tags");
     $tag_list = StringHelper::lambda_join(", ", $tags, function($tag) { return $tag->get("name"); });
 
 `StringHelper::lambda_join_with_context($delim, $collection, $context, $lambda)` - Acts the same as `lambda_join` above, except allows you to pass in an extra `$context` variable to the lambda method. The new lambda signature should be: `function($element, $context) { ... }`.
+
+`StringHelper::json_pretty_print($json, $use_html_breaks = false)` - Adds human readable formatting to the provided json string. If `$use_html_breaks` is left as false, newlines and tabs are used. If it is changed to true, then html linebreaks and spaces are used instead.
