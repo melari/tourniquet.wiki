@@ -29,4 +29,4 @@ Tourniquet is open source and completely free to use in any way (including comme
 
 ### Contributors
 
-- Caleb Simpson ([PaC.LifeMakesUsLaugh.com](http://pac.lifemakesuslaugh.com/))
+- Caleb Simpson
