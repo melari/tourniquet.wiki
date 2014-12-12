@@ -138,7 +138,7 @@ This scope can then be run by using:
 
 `as_json()`            - Converts this model to a json string (includes all the models database attributes).
 
-`Model::array_to_json($array, option whitelist)` - Converts an array of model objects to a json string. Optionally you can include and array of attributes you would like included in the json. The default is all attributes.
+`Model::array_to_json($array, optional whitelist, optional blacklist)` - Converts an array of model objects to a json string. Optionally you can include a whitelist and/or a blacklist of attributes that will be permitted into the json string. Default is null for both lists (ie all attributes included).
 
 `matches(array())`     - Checks if the model's attributes match the attributes in the given array.
 
