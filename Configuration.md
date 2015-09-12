@@ -1,22 +1,21 @@
-There are currently three configuration files to be set up in Tourniquet, all of which are in the `config/` directory.
+There are currently two configuration files to be set up in Tourniquet, which are in the `config/` directory.
 
 ### config/config.php
-This file sets up your global application environment variables. The defaults are `Config::$env` (ie "production", "staging", "test", etc) and `Config::$server` (ie "main", "local", etc).
+This file sets up your global application environment variables, including database configuration.
+For the most part, the `Config` variables are simply there for your own use in your application. The available values are:
 
-These variables can be set up in the `Config::setup()` function in whichever way you please and will be loaded before anything else.
-
-_Tip: you are able to check for incoming parameters at this point by using `Request::$params`_
-
-_Tip: you can easily check if the URL of the server contains a string by using `StringHelper::contains($_SERVER['SERVER_NAME'], "my_string")`_
-
-
-### config/database.php
-This file sets up your connection to a mysql database. There are several methods in this file, but you should only have to worry about `select_credentials()`. At this point all configuration variables from the above section will be loaded for you to make use of (and I suggest doing so). There are four class variables that need to be set up in the `select_credentials()` function:
-
+- `Config::$env` (ie 'production', 'staging', etc). This will be set to 'test' when running tests through TourniquetCI.
+- `Config::$server` (ie 'main', 'local', 'staging', etc).
+- `Config::$mobile` (ie true/false).
+- `Config::$app_run_directory` (the subdirectory your app is running in).
 - `Database::$host` The IP to your mysql database. This is usually `localhost`.
 - `Database::$user` The username to use to log in.
 - `Database::$password` The password for the given user.
 - `Database::$database_name` The name of the database to select on the specified connection.
+
+_Tip: you are able to check for incoming parameters at this point by using `Request::$params`_
+
+_Tip: you can easily check if the URL of the server contains a string by using `StringHelper::contains($_SERVER['SERVER_NAME'], "my_string")`_
 
 
 ### config/routes.php
