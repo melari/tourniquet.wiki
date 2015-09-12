@@ -27,6 +27,11 @@ Tourniquet is open source and completely free to use in any way (including comme
 [Writing Fixtures](https://github.com/melari/tourniquet/wiki/Fixtures)
 
 
+### Maintaining your Database
+
+[Migrations](https://github.com/melari/tourniquet/wiki/Migrations)
+
+
 ### Contributors
 
 - Caleb Simpson
