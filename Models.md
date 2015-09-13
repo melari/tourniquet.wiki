@@ -36,6 +36,8 @@ Type can be one of 5 different relation types, one of which must be specified as
 
 The "OtherClassName" argument of the function specifies the name of the model which the relation is to. This should be capitalized as it corresponds to the class name.
 
+**Map Options Hash**
+
 Finally some additional options can be passed in as a hash in some special cases:
 - `table_name`: For "N-N" relations, this sets the name of the relation table.
 - `reference_column_name`: This sets the name of the column where the ID of the relation is stored. If this option is excluded it will be automatically inferred by the class names of the models involved.
