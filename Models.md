@@ -17,12 +17,12 @@
 
     public function mappings()
     {
-      $this->map("label", "type", "other-name", "optional-relation-table");
+      $this->map("label", "type", "OtherClassName", $options = array());
     }
 
 Sets up the relational mappings for this model. The label is the name by which this map will be accessed using `get_map("label")`.
 
-Type can be one of 5 different relation types:
+Type can be one of 5 different relation types, one of which must be specified as the "type" argument:
 
 "1!-1" - A one to one relation with the `other_id` column on this model.
 
@@ -34,9 +34,12 @@ Type can be one of 5 different relation types:
 
 "N-N"  - An N to N relation. These types of relations _must_ have an extra table to join them. The name of this table should be specified in the "optional-relation-table" argument of the map function.
 
-The "other-name" argument of the function specifies the name of the model which the relation is to. This should be capitalized as it corresponds to the class name.
+The "OtherClassName" argument of the function specifies the name of the model which the relation is to. This should be capitalized as it corresponds to the class name.
 
-Finally, "optional-relation-table" can be omitted completely except in the case of N-N relations. In this case, it should be the name of the join table.
+Finally some additional options can be passed in as a hash in some special cases:
+- `table_name`: For "N-N" relations, this sets the name of the relation table.
+- `reference_column_name`: This sets the name of the column where the ID of the relation is stored. If this option is excluded it will be automatically inferred by the class names of the models involved.
+- `other_reference_column_name`: This sets the name of the secondary column where the ID of the relation is stored. This is _only_ used in "N-N" relations as it is the only relation type where two columns are used.
 
 ### Following a mapping:
 
