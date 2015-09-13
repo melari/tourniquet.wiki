@@ -22,6 +22,8 @@
 
 Sets up the relational mappings for this model. The label is the name by which this map will be accessed using `get_map("label")`.
 
+**Map Relation Types**
+
 Type can be one of 5 different relation types, one of which must be specified as the "type" argument:
 
 "1!-1" - A one to one relation with the `other_id` column on this model.
