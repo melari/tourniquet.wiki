@@ -20,23 +20,24 @@
       $this->map("label", "type", "OtherClassName", $options = array());
     }
 
-Sets up the relational mappings for this model. The label is the name by which this map will be accessed using `get_map("label")`.
+- Sets up the relational mappings for this model. The "label" argument is the name by which this map will be accessed using `get_map("label")`.
+
+- The "OtherClassName" argument of the function specifies the name of the model which the relation is to. This should be capitalized as it corresponds to the class name.
 
 **Map Relation Types**
 
 Type can be one of 5 different relation types, one of which must be specified as the "type" argument:
 
-"1!-1" - A one to one relation with the `other_id` column on this model.
+"1!-1" - A one to one relation with the reference column on this model.
 
-"1-1!" - A one to one relation with the `other_id` column on the _other_ model.
+"1-1!" - A one to one relation with the reference column on the _other_ model.
 
-"1-N"  - A one to N relation with this model having 1 corresponding model (ie this model has the `other_id` column)
+"1-N"  - A one to N relation with this model having 1 corresponding model (ie this model has the reference column)
 
-"N-1"  - A one to N relation with this model having N corresponding models (ie the other model as the `other_id`
+"N-1"  - A one to N relation with this model having N corresponding models (ie the other model has the reference column)
 
-"N-N"  - An N to N relation. These types of relations _must_ have an extra table to join them. The name of this table should be specified in the "optional-relation-table" argument of the map function.
+"N-N"  - An N to N relation. These types of relations _must_ have an extra table to join them. The name of this table should be specified in the options hash (see below).
 
-The "OtherClassName" argument of the function specifies the name of the model which the relation is to. This should be capitalized as it corresponds to the class name.
 
 **Map Options Hash**
 
