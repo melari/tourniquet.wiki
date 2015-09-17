@@ -18,7 +18,11 @@ There are serveral basic assertions available for use in test cases:
 
 `$this->assert(value)` Asserts that the given value is True.
 
+`$this->refute(value)` Asserts that the given value is False.
+
 `$this->assert_equal(expectation, reality)` Asserts that your expectation and reality are the same.
+
+`$this->assert_not_equal(expectation, reality)` Asserts that your reality is anything but your expectation.
 
 `$this->assert_null(value)` Asserts that the given value is null.
 
