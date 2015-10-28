@@ -65,7 +65,7 @@ There are several helper methods available to your controllers to deal with sess
 
 `Cookies::get("key")`
 
-`Cookies::set("key", "value", "optional-expiration-offset")` Note the offset here is in number of seconds from the current time. The default if none is specified is 24 hours.
+`Cookies::set("key", "value", expire=86400, page="/", domain="")` Note the offset here is in number of seconds from the current time. The default if none is specified is 24 hours.
 
 
 ### Message Flashes
