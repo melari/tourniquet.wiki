@@ -8,6 +8,7 @@ For the most part, the `Config` variables are simply there for your own use in y
 - `Config::$server` (ie 'main', 'local', 'staging', etc).
 - `Config::$mobile` (ie true/false).
 - `Config::$app_run_directory` (the subdirectory your app is running in).
+- `Config::$redirect_loop_recovery` (if set, tourniquet will redirect to the page specified here if a redirect loop is detected. This can be useful for instructing your users to try deleting their cookies, etc)
 
 _Tip: you are able to check for incoming parameters at this point by using `Request::$params`_
 
