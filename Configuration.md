@@ -46,3 +46,7 @@ If you are running your app from a subdirectory, you must set two things:
 1) Config::$app_run_directory to the location of your `index.php`. For example if you are running at `mydomain.com/staging/htdocs`, you should set `Config::$app_run_directory = "/staging/htdocs"`
 
 2) The app namespace must be specified in `routes.php` using `self::app_namespace("/staging/htdocs");`
+
+### NOTE: Running without HTTPS
+
+If you really need to run without https, you will likely want to default to insecure cookies. Set `Cookies::$default_secure = false;` in your configuration.
