@@ -118,6 +118,9 @@ There are also several special params available for use to do special query type
 
 `"content (LOWER)" => "search"` will generate `LOWER(content) LIKE 'search'`.
 
+To specify a raw query you can use the condition `use_raw = true`, then give your raw where condition in the `raw` param. For example:
+`MyModel::find(array('raw' => 'timestamp >= INTERVAL 5 MINUTES'), array('use_raw' => true));`
+
 `MyModel::find_one(params_array, conditions_array)`
     - Similar to MyModel::find, but will only return the first model found. If none is found, then `null` will be returned.
 
